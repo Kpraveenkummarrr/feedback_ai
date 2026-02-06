@@ -16,6 +16,9 @@ class Feedback(db.Model):
     message = db.Column(db.Text)
     sentiment = db.Column(db.String(20))
 
+
+
+
 # ------------------ ROUTES ------------------
 @app.route('/')
 def index():
@@ -34,6 +37,8 @@ def submit():
     db.session.add(fb)
     db.session.commit()
     return redirect('/')
+
+
 
 @app.route('/admin')
 def admin():
@@ -54,6 +59,7 @@ def admin():
         avg_rating=avg_rating
     )
 
+
 # ------------------ SAFE DELETE ------------------
 @app.route('/delete/<int:id>')
 def delete(id):
@@ -61,6 +67,8 @@ def delete(id):
     db.session.delete(fb)
     db.session.commit()
     return redirect('/admin')
+
+
 
 # ------------------ SAFE EXPORT ------------------
 @app.route('/export')
@@ -83,6 +91,8 @@ def export():
             "Content-Disposition": "attachment;filename=feedback.csv"
         }
     )
+
+
 
 # ------------------ MAIN ------------------
 if __name__ == '__main__':
